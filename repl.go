@@ -10,6 +10,11 @@ import (
 func startRepl() {
 	scanner := bufio.NewScanner(os.Stdin)
 
+	cfg := config {
+		Next: "https://pokeapi.co/api/v2/location-area",
+		Previous: nil,
+	}
+
 	for {
 		fmt.Print("Enter command: ")
 		scanner.Scan()
@@ -26,7 +31,7 @@ func startRepl() {
 			continue
 		}
 
-		err := cmd.callback()
+		err := cmd.callback(&cfg)
 		if err != nil {
 			fmt.Println(err)
 		}
@@ -36,7 +41,7 @@ func startRepl() {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*config) error
 }
 
 var commands = map[string]cliCommand{
@@ -49,5 +54,15 @@ var commands = map[string]cliCommand{
 		name:        "help",
 		description: "Displays a help message",
 		callback:    commandHelp,
+	},
+	"map": {
+		name:        "map",
+		description: "Display the next 20 location areas",
+		callback:    commandMap,
+	},
+	"mapb": {
+		name:        "mapb",
+		description: "Display the previous 20 location areas",
+		callback:    commandMapb,
 	},
 }
