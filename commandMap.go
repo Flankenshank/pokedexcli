@@ -2,11 +2,10 @@ package main
 
 import (
 	"fmt"
-	"github.com/Flankenshank/pokedexcli/internal/pokeapi"
 )
 
 func commandMap(cfg *config) error {
-	resp, err := pokeapi.GetLocationAreas(cfg.Next)
+	resp, err := cfg.pokeapiClient.GetLocationAreas(cfg.Next)
 	if err != nil {
 		return err
 	}

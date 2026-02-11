@@ -7,13 +7,8 @@ import (
 	"strings"
 )
 
-func startRepl() {
+func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
-
-	cfg := config {
-		Next: "https://pokeapi.co/api/v2/location-area",
-		Previous: nil,
-	}
 
 	for {
 		fmt.Print("Enter command: ")
@@ -31,7 +26,7 @@ func startRepl() {
 			continue
 		}
 
-		err := cmd.callback(&cfg)
+		err := cmd.callback(cfg)
 		if err != nil {
 			fmt.Println(err)
 		}

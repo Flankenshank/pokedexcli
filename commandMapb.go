@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"github.com/Flankenshank/pokedexcli/internal/pokeapi"
 )
 
 func commandMapb(cfg *config) error {
@@ -10,7 +9,7 @@ func commandMapb(cfg *config) error {
 	fmt.Println("you're on the first page")
 	return nil
 }
-	resp, err := pokeapi.GetLocationAreas(*cfg.Previous)
+	resp, err := cfg.pokeapiClient.GetLocationAreas(cfg.Previous)
 	if err != nil {
 		return err
 	}

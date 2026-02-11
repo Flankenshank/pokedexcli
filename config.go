@@ -1,6 +1,11 @@
 package main
 
+import (
+    "github.com/Flankenshank/pokedexcli/internal/pokeapi"
+)
+
 type config struct {
-    Next     string
+    pokeapiClient pokeapi.Client
+    Next     *string
     Previous *string
 }
